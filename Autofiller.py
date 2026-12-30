@@ -330,8 +330,23 @@ for file in folder.iterdir():
 
             if len(excel_rows) > 1:
                 #Remeber len is to count and nothing logical should be inside
-                header = excel_rows[0]
-                other_rows = excel_rows[1:]
+
+                #We need to call the funtions
+
+                #This one gets the index of th header row for us 
+
+                header_index = find_header_row(excel_rows)
+
+                #Now we use the index to get the actual header row we call the next function
+
+                header = clean_header_rows(excel_rows[header_index])
+
+                #So now the other rows become from after the header row to the end 
+
+
+               
+                other_rows = excel_rows[header_index + 1:]
+                
                 #Accesss the rows one by one and processes them
 
                 for row in other_rows:
