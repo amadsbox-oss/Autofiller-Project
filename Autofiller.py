@@ -346,7 +346,7 @@ for file in folder.iterdir():
 
                
                 other_rows = excel_rows[header_index + 1:]
-                
+
                 #Accesss the rows one by one and processes them
 
                 for row in other_rows:
@@ -471,10 +471,18 @@ for file in folder.iterdir():
                 
                 
                 #Save the header of the table as a diffrent list
-                header = extracted_table_data[0]
+
+                #We call the function to get the header row 
+
+                header_index = find_header_row(extracted_table_data)
+                #Next we use the headr index to find the  correct row to be used as the header row 
+
+                header =  clean_header_rows(extracted_table_data[header_index])
                 #Save the rows of the data in a diffrent excel file
+
+                #the other rows wil involve from  the header row  down
                 
-                other_rows = extracted_table_data[1:] # this meas save form the second row , exclusind header row into rows , you can also use [1:-1]
+                other_rows = extracted_table_data[header_index + 1:] # this meas save form the second row , exclusind header row into rows , you can also use [1:-1]
                 #The next step is to match the elements of the first list to the elemnts of the secod list so that they becoe linked
 
                 # for this we use zip
